@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories · Granite Root Gallery</title>
+  <!-- premium typography: Inter + Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <!-- Font awesome (minimal icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- reset & base : handcrafted minimalism (same as index) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f3ed;
+      color: #2e2b28;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 2rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+
+    :root {
+      --granite: #4a443f;
+      --root: #8f7b6b;
+      --silt: #d9cdc0;
+      --moss: #5f6b4b;
+      --paper: #f7f3ed;
+      --ink: #2e2b28;
+      --shadow-sm: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.02);
+      --shadow-md: 0 20px 40px -12px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.02);
+      --radius-card: 24px 8px 24px 8px;
+      --radius-alt: 8px 24px 8px 24px;
+    }
+
+    /* ----- navigation (unchanged) ----- */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0 0.8rem;
+      border-bottom: 1px solid rgba(74, 68, 63, 0.08);
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .logo {
+      font-family: 'Lora', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--granite);
+    }
+    .logo i {
+      font-size: 2rem;
+      color: var(--root);
+      transform: rotate(6deg);
+    }
+    .logo span { font-weight: 400; color: var(--root); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--granite);
+    }
+    .nav-links a { transition: color 0.2s; }
+    .nav-links a:hover { color: var(--moss); }
+    .nav-cta {
+      background: var(--moss);
+      color: white;
+      padding: 0.5rem 1.8rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: #4e5e3a; color: white; }
+
+    /* ----- CATEGORIES PAGE : garden topics, clear & elegant ----- */
+    .categories-header {
+      margin: 3rem 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--silt);
+      padding-bottom: 1.2rem;
+    }
+    .categories-header h1 {
+      font-family: 'Lora', serif;
+      font-size: 3.2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+    .categories-header h1 i { color: var(--root); margin-right: 0.5rem; }
+    .categories-header .subhead {
+      font-size: 1rem;
+      color: #5f5851;
+      max-width: 400px;
+      font-style: italic;
+    }
+
+    /* category grid — organic, spacious */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0 3rem;
+    }
+    .category-card {
+      background: white;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      padding: 2rem 1.5rem 1.8rem;
+      border: 1px solid rgba(255,255,255,0.4);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--silt);
+    }
+    .category-icon {
+      font-size: 2.6rem;
+      color: var(--root);
+      margin-bottom: 0.6rem;
+    }
+    .category-card h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--granite);
+      border-left: 4px solid var(--moss);
+      padding-left: 0.8rem;
+      margin: 0.2rem 0 0.6rem;
+    }
+    .category-card p {
+      color: #4f4943;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+    .category-tag {
+      display: inline-block;
+      background: #f0ebe5;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--granite);
+      align-self: flex-start;
+    }
+    .category-card .article-count {
+      font-size: 0.75rem;
+      color: #7d7268;
+      margin-top: 0.6rem;
+      border-top: 1px solid var(--silt);
+      padding-top: 0.6rem;
+    }
+    .category-card .article-count i { margin-right: 0.3rem; color: var(--moss); }
+
+    /* featured category (larger) */
+    .featured-category {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      background: #f5f0ea;
+      border-radius: var(--radius-alt);
+      padding: 2rem 2.5rem;
+      align-items: center;
+      gap: 2rem;
+      border-left: 6px solid var(--moss);
+    }
+    .featured-category .featured-content { flex: 2; }
+    .featured-category .featured-content h2 {
+      font-family: 'Lora', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+    }
+    .featured-category .featured-content p { color: #3f3a35; max-width: 600px; }
+    .featured-category .featured-icon {
+      font-size: 4rem;
+      color: var(--root);
+      opacity: 0.7;
+    }
+
+    /* category meta line */
+    .category-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #faf8f5;
+      padding: 0.8rem 2rem;
+      border-radius: 60px 12px 60px 12px;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .category-meta i { color: var(--moss); margin-right: 0.4rem; }
+
+    /* ----- footer (same as index) ----- */
+    .footer-root {
+      margin-top: 4rem;
+      padding: 3rem 2rem 2rem;
+      background: #e3dbd1;
+      border-radius: 60px 12px 60px 12px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-root h5 { font-family: 'Lora', serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .footer-root a { display: block; color: #3f3a35; font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .footer-root a:hover { color: var(--moss); }
+    .footer-root .copyright { grid-column: 1 / -1; text-align: center; margin-top: 2rem; font-size: 0.8rem; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 1.5rem; }
+
+    /* responsiveness */
+    @media (max-width: 1000px) {
+      .footer-root { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      body { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .categories-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .featured-category { flex-direction: column; align-items: flex-start; }
+      .footer-root { grid-template-columns: 1fr; }
+    }
+    .spacer { height: 1rem; }
+    .text-small { font-size: 0.8rem; color: #5f5851; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (exactly as index) -->
+  <nav class="nav-bar">
+    <div class="logo">
+      <i class="fas fa-seedling"></i> Granite<span>Root Gallery</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html" style="color: var(--moss); border-bottom: 2px solid var(--moss);">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- CATEGORIES HEADER -->
+  <div class="categories-header">
+    <h1><i class="fas fa-th-list"></i> Categories</h1>
+    <div class="subhead"><i class="fas fa-quote-left" style="color: var(--root);"></i>  wander through our garden of topics.</div>
+  </div>
+
+  <!-- meta: total categories & updated -->
+  <div class="category-meta">
+    <span><i class="fas fa-folder-open"></i> 12 categories</span>
+    <span><i class="fas fa-pen-fancy"></i> Updated regularly</span>
+    <span><i class="fas fa-leaf"></i> Each rooted in experience</span>
+  </div>
+
+  <!-- CATEGORY GRID -->
+  <div class="category-grid">
+
+    <!-- featured category (spotlight) -->
+    <div class="featured-category">
+      <div class="featured-content">
+        <span style="background: var(--moss); color: white; padding: 0.1rem 1rem; border-radius: 40px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em;">featured</span>
+        <h2><i class="fas fa-seedling" style="color: var(--moss); margin-right: 0.5rem;"></i> Soil &amp; Soul</h2>
+        <p>Deep dives into living soil, compost alchemy, and the mycelial networks beneath our feet. The foundation of every garden.</p>
+        <span style="display: inline-block; margin-top: 0.6rem; background: white; padding: 0.2rem 1.4rem; border-radius: 40px; font-size: 0.8rem; color: var(--granite);"><i class="far fa-file-alt"></i> 14 articles</span>
+      </div>
+      <div class="featured-icon"><i class="fas fa-earth-americas"></i></div>
+    </div>
+
+    <!-- regular category cards -->
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-leaf"></i></div>
+      <h3>Perennials</h3>
+      <p>Lavender, sage, rhubarb — plants that return year after year. Care, division, and seasonal rhythm.</p>
+      <span class="category-tag"><i class="far fa-clock"></i> evergrowing</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 9 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-carrot"></i></div>
+      <h3>Kitchen Garden</h3>
+      <p>Tomatoes, peppers, beans, and greens. Practical guides for abundant harvests from raised beds and pots.</p>
+      <span class="category-tag"><i class="fas fa-utensils"></i> edible</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 18 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-paw"></i></div>
+      <h3>Garden Allies</h3>
+      <p>Bees, butterflies, birds, and beneficial insects. How to invite them in and keep them thriving.</p>
+      <span class="category-tag"><i class="fas fa-bug"></i> biodiversity</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 7 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-tree"></i></div>
+      <h3>Woody Wonders</h3>
+      <p>Shrubs, trees, and climbers. Pruning, propagation, and the quiet architecture of the garden.</p>
+      <span class="category-tag"><i class="fas fa-branch"></i> structure</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 6 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-seedling"></i></div>
+      <h3>Starting from Seed</h3>
+      <p>From tiny seeds to robust transplants. Germination tricks, soil blocks, and indoor setups.</p>
+      <span class="category-tag"><i class="fas fa-sprout"></i> propagation</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 11 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-hand-sparkles"></i></div>
+      <h3>Natural Pest Control</h3>
+      <p>Companion planting, neem oil, and beneficial predators. Gentle, effective solutions.</p>
+      <span class="category-tag"><i class="fas fa-shield-alt"></i> organic</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 8 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-sun"></i></div>
+      <h3>Seasonal Wisdom</h3>
+      <p>Moon phases, frost dates, and the rhythm of the growing year. Align with nature's calendar.</p>
+      <span class="category-tag"><i class="fas fa-calendar"></i> cyclical</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 10 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-jar"></i></div>
+      <h3>Preserving &amp; Pantry</h3>
+      <p>Ferments, canning, drying, and seed saving. Extend the harvest into winter.</p>
+      <span class="category-tag"><i class="fas fa-archive"></i> storage</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 5 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-pencil-alt"></i></div>
+      <h3>Garden Stories</h3>
+      <p>Essays, reflections, and conversations from the border. The human side of growing.</p>
+      <span class="category-tag"><i class="fas fa-feather-alt"></i> narrative</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 13 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-compass"></i></div>
+      <h3>Design &amp; Layout</h3>
+      <p>Paths, beds, and borders. Creating beautiful, functional garden spaces.</p>
+      <span class="category-tag"><i class="fas fa-draw-polygon"></i> planning</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 4 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-water"></i></div>
+      <h3>Waterwise Gardening</h3>
+      <p>Drought-tolerant plants, rain gardens, and efficient irrigation. Thriving with less.</p>
+      <span class="category-tag"><i class="fas fa-tint"></i> conservation</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 6 articles</div>
+    </div>
+
+    <div class="category-card">
+      <div class="category-icon"><i class="fas fa-tools"></i></div>
+      <h3>Tool Shed</h3>
+      <p>Reviews, sharpening, and essential gear. The craftsman's approach to gardening.</p>
+      <span class="category-tag"><i class="fas fa-wrench"></i> equipment</span>
+      <div class="article-count"><i class="far fa-file-alt"></i> 3 articles</div>
+    </div>
+  </div>
+
+  <!-- extra note: all categories are hand-curated -->
+  <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; background: #faf8f5; padding: 1.2rem 2rem; border-radius: 40px 12px 40px 12px; margin: 1rem 0 3rem;">
+    <span><i class="fas fa-check-circle" style="color: var(--moss);"></i> Every category is tended by expert gardeners.</span>
+    <span><i class="fas fa-seedling"></i> New topics added each season.</span>
+    <span><i class="fas fa-leaf"></i> Have a suggestion? <a href="contact.html" style="text-decoration: underline; color: var(--granite);">Let us know</a>.</span>
+  </div>
+
+  <!-- FOOTER (exact replica from index) -->
+  <footer class="footer-root">
+    <div>
+      <h5><i class="fas fa-seedling" style="color:#5f6b4b;"></i> Granite Root Gallery</h5>
+      <p style="color:#3f3a35; max-width:300px;">Authority gardening since 2026. Hand‑crafted narratives from the soil up.</p>
+    </div>
+    <div>
+      <h5>Explore</h5>
+      <a href="#">Blog</a>
+      <a href="#">Categories</a>
+      <a href="#">Archive</a>
+      <a href="#">Authors</a>
+    </div>
+    <div>
+      <h5>Resources</h5>
+      <a href="#">FAQ</a>
+      <a href="#">Sitemap</a>
+      <a href="#">Editorial Policy</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+    <div>
+      <h5>Legal</h5>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Conditions</a>
+      <a href="cookies.html">Cookie Policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="copyright">
+      © 2026 Granite Root Gallery — all content is original and crafted with care.
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

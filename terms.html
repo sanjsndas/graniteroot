@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms · Granite Root Gallery</title>
+  <!-- premium typography: Inter + Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Font awesome (minimal icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- reset & base : handcrafted minimalism (same as index) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f3ed;
+      color: #2e2b28;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 2rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+
+    :root {
+      --granite: #4a443f;
+      --root: #8f7b6b;
+      --silt: #d9cdc0;
+      --moss: #5f6b4b;
+      --paper: #f7f3ed;
+      --ink: #2e2b28;
+      --shadow-sm: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.02);
+      --shadow-md: 0 20px 40px -12px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.02);
+      --radius-card: 24px 8px 24px 8px;
+      --radius-alt: 8px 24px 8px 24px;
+    }
+
+    /* ----- navigation (unchanged) ----- */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0 0.8rem;
+      border-bottom: 1px solid rgba(74, 68, 63, 0.08);
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .logo {
+      font-family: 'Lora', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--granite);
+    }
+    .logo i {
+      font-size: 2rem;
+      color: var(--root);
+      transform: rotate(6deg);
+    }
+    .logo span { font-weight: 400; color: var(--root); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--granite);
+    }
+    .nav-links a { transition: color 0.2s; }
+    .nav-links a:hover { color: var(--moss); }
+    .nav-cta {
+      background: var(--moss);
+      color: white;
+      padding: 0.5rem 1.8rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: #4e5e3a; color: white; }
+
+    /* ----- TERMS PAGE : legal clarity with garden soul ----- */
+    .terms-header {
+      margin: 3rem 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--silt);
+      padding-bottom: 1.2rem;
+    }
+    .terms-header h1 {
+      font-family: 'Lora', serif;
+      font-size: 3.2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+    .terms-header h1 i { color: var(--root); margin-right: 0.5rem; }
+    .terms-header .subhead {
+      font-size: 1rem;
+      color: #5f5851;
+      max-width: 400px;
+      font-style: italic;
+    }
+
+    .terms-paper {
+      background: white;
+      padding: 2.8rem 3rem;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255,255,255,0.4);
+      margin: 2rem 0 3rem;
+    }
+    .terms-paper h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.8rem;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      border-left: 6px solid var(--root);
+      padding-left: 1.2rem;
+    }
+    .terms-paper h2:first-of-type { margin-top: 0; }
+    .terms-paper p, .terms-paper li {
+      color: #3d3833;
+      font-size: 1.02rem;
+      margin-bottom: 0.9rem;
+    }
+    .terms-paper ul, .terms-paper ol {
+      margin-left: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .terms-paper ul li, .terms-paper ol li { margin-bottom: 0.4rem; }
+    .terms-paper strong { color: var(--granite); }
+    .terms-paper .highlight-box {
+      background: #f5f0ea;
+      padding: 1.5rem 2rem;
+      border-radius: var(--radius-alt);
+      margin: 2rem 0;
+      border-left: 4px solid var(--moss);
+    }
+    .terms-paper .signature-block {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--silt);
+      color: var(--root);
+    }
+
+    /* small extra: effective date */
+    .terms-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #faf8f5;
+      padding: 1rem 2rem;
+      border-radius: 60px 12px 60px 12px;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .terms-meta i { color: var(--moss); margin-right: 0.4rem; }
+
+    /* ----- footer (same as index) ----- */
+    .footer-root {
+      margin-top: 4rem;
+      padding: 3rem 2rem 2rem;
+      background: #e3dbd1;
+      border-radius: 60px 12px 60px 12px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-root h5 { font-family: 'Lora', serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .footer-root a { display: block; color: #3f3a35; font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .footer-root a:hover { color: var(--moss); }
+    .footer-root .copyright { grid-column: 1 / -1; text-align: center; margin-top: 2rem; font-size: 0.8rem; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 1.5rem; }
+
+    /* responsiveness */
+    @media (max-width: 1000px) {
+      .footer-root { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      body { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .terms-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .terms-paper { padding: 1.8rem; }
+      .footer-root { grid-template-columns: 1fr; }
+    }
+    .spacer { height: 1rem; }
+    .text-small { font-size: 0.8rem; color: #5f5851; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (exactly as index) -->
+  <nav class="nav-bar">
+    <div class="logo">
+      <i class="fas fa-seedling"></i> Granite<span>Root Gallery</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html" style="color: var(--moss); border-bottom: 2px solid var(--moss);">Terms</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- TERMS PAGE HEADER -->
+  <div class="terms-header">
+    <h1><i class="fas fa-gavel"></i> Terms & Conditions</h1>
+    <div class="subhead"><i class="fas fa-quote-left" style="color: var(--root);"></i>  the ground rules — clear as loam.</div>
+  </div>
+
+  <!-- meta: effective date and last update -->
+  <div class="terms-meta">
+    <span><i class="fas fa-calendar-alt"></i> Effective: January 1, 2026</span>
+    <span><i class="fas fa-clock"></i> Last reviewed: April 2026</span>
+    <span><i class="fas fa-leaf"></i> Version: 2.1 (Root Edition)</span>
+  </div>
+
+  <!-- TERMS CONTENT (legal + garden voice) -->
+  <div class="terms-paper">
+    <h2>1. Acceptance of Terms</h2>
+    <p>By accessing <strong>Granite Root Gallery</strong> (“we”, “our”, or “us”), you agree to be bound by these Terms & Conditions. If you do not agree, please do not use our website. We reserve the right to update these terms at any time; continued use constitutes acceptance.</p>
+
+    <h2>2. Use of Content</h2>
+    <p>All content — including articles, illustrations, infographics, and field notes — is the intellectual property of Granite Root Gallery. You may <strong>read, share, and cite</strong> our work for non‑commercial purposes, provided you give proper attribution. Commercial use, republication, or distribution without express written consent is prohibited.</p>
+    <ul>
+      <li><i class="fas fa-check-circle" style="color: var(--moss);"></i> <strong>Personal use:</strong> printing, saving, and sharing with friends is encouraged.</li>
+      <li><i class="fas fa-check-circle" style="color: var(--moss);"></i> <strong>Educational use:</strong> teachers and students may quote limited excerpts with credit.</li>
+      <li><i class="fas fa-times-circle" style="color: #b35e4a;"></i> <strong>Commercial use:</strong> requires a licensing agreement — contact us for details.</li>
+    </ul>
+
+    <h2>3. User Conduct</h2>
+    <p>We believe in a respectful and constructive community. When engaging with our site (comments, social media, or emails), you agree not to:</p>
+    <ul>
+      <li>Post harmful, abusive, or misleading content.</li>
+      <li>Impersonate any person or entity.</li>
+      <li>Attempt to gain unauthorised access to our systems.</li>
+      <li>Use our content for spam or unsolicited advertising.</li>
+    </ul>
+
+    <h2>4. Intellectual Property</h2>
+    <p>All trademarks, logos, and service marks displayed on the site are the property of Granite Root Gallery or our contributors. Our original illustrations and photographs are protected by copyright. <strong>The “Granite Root Gallery” name and logo</strong> are registered marks.</p>
+    <div class="highlight-box">
+      <i class="fas fa-feather-alt" style="color: var(--moss); margin-right: 0.6rem;"></i>
+      <strong>Attribution:</strong> When sharing our work, please credit “Granite Root Gallery” and link back to the original article. We appreciate your support.
+    </div>
+
+    <h2>5. Third-Party Links</h2>
+    <p>Our articles may reference external websites, books, or products. We provide these for your convenience, but we do not endorse or assume responsibility for the content, policies, or practices of third‑party sites. Always exercise caution and read their terms.</p>
+
+    <h2>6. Disclaimer of Warranties</h2>
+    <p>All content is provided <strong>“as is”</strong> and for informational purposes only. While we strive for accuracy, we do not guarantee that every guide or tip is suitable for your specific garden, climate, or soil. Gardening is a complex art — please use your judgment and consult local experts when needed.</p>
+    <ul>
+      <li><i class="fas fa-exclamation-triangle" style="color: #b35e4a;"></i> <strong>No liability</strong> for crop failure, plant loss, or any other outcome.</li>
+      <li><i class="fas fa-seedling" style="color: var(--moss);"></i> Always test soil and research your local conditions.</li>
+    </ul>
+
+    <h2>7. Limitation of Liability</h2>
+    <p>To the fullest extent permitted by law, Granite Root Gallery and its contributors shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of our website or reliance on any content.</p>
+
+    <h2>8. Indemnification</h2>
+    <p>You agree to defend, indemnify, and hold harmless Granite Root Gallery, its editors, writers, and affiliates from any claims, damages, or expenses arising from your violation of these terms or your use of our content.</p>
+
+    <h2>9. Governing Law</h2>
+    <p>These Terms are governed by the laws of the State of Oregon, without regard to conflict of law principles. Any disputes shall be resolved exclusively in the state or federal courts located in Oregon.</p>
+
+    <h2>10. Changes to These Terms</h2>
+    <p>We may revise these Terms from time to time. The most current version will always be posted on this page. We encourage you to review it periodically. Your continued use after changes are posted constitutes acceptance.</p>
+
+    <div class="signature-block">
+      <i class="fas fa-feather-alt"></i>  Granite Root Gallery — tending the legal soil with care.
+    </div>
+  </div>
+
+  <!-- small extra: contact for questions -->
+  <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; background: #faf8f5; padding: 1.5rem 2rem; border-radius: 40px 12px 40px 12px; margin: 2rem 0 3rem;">
+    <span><i class="fas fa-envelope" style="color: var(--moss);"></i> Questions? <a href="contact.html" style="text-decoration: underline; color: var(--granite);">Contact our team</a></span>
+    <span><i class="fas fa-leaf"></i> We're happy to clarify any of these terms.</span>
+    <span><i class="fas fa-seedling"></i> Your trust matters to us.</span>
+  </div>
+
+  <!-- FOOTER (exact replica from index) -->
+  <footer class="footer-root">
+    <div>
+      <h5><i class="fas fa-seedling" style="color:#5f6b4b;"></i> Granite Root Gallery</h5>
+      <p style="color:#3f3a35; max-width:300px;">Authority gardening since 2026. Hand‑crafted narratives from the soil up.</p>
+    </div>
+    <div>
+      <h5>Explore</h5>
+      <a href="#">Blog</a>
+      <a href="#">Categories</a>
+      <a href="#">Archive</a>
+      <a href="#">Authors</a>
+    </div>
+    <div>
+      <h5>Resources</h5>
+      <a href="#">FAQ</a>
+      <a href="#">Sitemap</a>
+      <a href="#">Editorial Policy</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+    <div>
+      <h5>Legal</h5>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms & Conditions</a>
+      <a href="cookies.html">Cookie Policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="copyright">
+      © 2026 Granite Root Gallery — all content is original and crafted with care.
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

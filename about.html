@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Granite Root Gallery</title>
+  <!-- premium typography: Inter + Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Font awesome (minimal icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- reset & base : handcrafted minimalism (same as index) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f3ed;
+      color: #2e2b28;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 0 2rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+
+    :root {
+      --granite: #4a443f;
+      --root: #8f7b6b;
+      --silt: #d9cdc0;
+      --moss: #5f6b4b;
+      --paper: #f7f3ed;
+      --ink: #2e2b28;
+      --shadow-sm: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.02);
+      --shadow-md: 0 20px 40px -12px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.02);
+      --radius-card: 24px 8px 24px 8px;
+      --radius-alt: 8px 24px 8px 24px;
+    }
+
+    /* ----- navigation (unchanged) ----- */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0 0.8rem;
+      border-bottom: 1px solid rgba(74, 68, 63, 0.08);
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .logo {
+      font-family: 'Lora', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--granite);
+    }
+    .logo i {
+      font-size: 2rem;
+      color: var(--root);
+      transform: rotate(6deg);
+    }
+    .logo span { font-weight: 400; color: var(--root); }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--granite);
+    }
+    .nav-links a { transition: color 0.2s; }
+    .nav-links a:hover { color: var(--moss); }
+    .nav-cta {
+      background: var(--moss);
+      color: white;
+      padding: 0.5rem 1.8rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: #4e5e3a; color: white; }
+
+    /* ----- about page unique layout : "The Root of the Gallery" ----- */
+    .about-header {
+      margin: 3rem 0 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--silt);
+      padding-bottom: 1.2rem;
+    }
+    .about-header h1 {
+      font-family: 'Lora', serif;
+      font-size: 3.2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+    .about-header h1 i { color: var(--root); margin-right: 0.5rem; }
+    .about-header .subhead {
+      font-size: 1rem;
+      color: #5f5851;
+      max-width: 400px;
+      font-style: italic;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 3rem;
+      margin: 2.5rem 0 4rem;
+    }
+    .about-main {
+      background: white;
+      padding: 2.5rem 2.8rem;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .about-main h2 {
+      font-family: 'Lora', serif;
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      border-left: 6px solid var(--root);
+      padding-left: 1.2rem;
+    }
+    .about-main p {
+      margin-bottom: 1.5rem;
+      color: #3d3833;
+      font-size: 1.05rem;
+    }
+    .about-main .signature {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      margin-top: 2rem;
+      color: var(--root);
+      border-top: 1px solid var(--silt);
+      padding-top: 1.5rem;
+    }
+
+    .about-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .about-card {
+      background: #fcf9f5;
+      padding: 1.8rem 2rem;
+      border-radius: var(--radius-alt);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #f0ebe5;
+    }
+    .about-card:nth-child(2) { background: #f5f0ea; border-radius: 30px 8px 30px 8px; }
+    .about-card h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .about-card h3 i { color: var(--moss); }
+    .about-card ul { list-style: none; margin-top: 0.5rem; }
+    .about-card li { margin-bottom: 0.5rem; display: flex; gap: 0.6rem; align-items: baseline; }
+    .about-card li i { color: var(--root); width: 1.2rem; font-size: 0.8rem; }
+
+    .about-mission {
+      background: #ece6de;
+      padding: 2.8rem 3rem;
+      border-radius: 60px 12px 60px 12px;
+      margin: 2rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .about-mission blockquote {
+      font-family: 'Lora', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      line-height: 1.3;
+      color: #2e2b28;
+    }
+    .about-mission blockquote i { color: var(--root); margin-right: 0.3rem; }
+    .about-mission p { color: #3d3833; }
+
+    /* ----- footer (same as index) ----- */
+    .footer-root {
+      margin-top: 4rem;
+      padding: 3rem 2rem 2rem;
+      background: #e3dbd1;
+      border-radius: 60px 12px 60px 12px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+    .footer-root h5 { font-family: 'Lora', serif; font-size: 1.2rem; margin-bottom: 1rem; }
+    .footer-root a { display: block; color: #3f3a35; font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .footer-root a:hover { color: var(--moss); }
+    .footer-root .copyright { grid-column: 1 / -1; text-align: center; margin-top: 2rem; font-size: 0.8rem; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 1.5rem; }
+
+    /* responsiveness */
+    @media (max-width: 1000px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-mission { grid-template-columns: 1fr; }
+      .footer-root { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      body { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .about-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .about-main { padding: 1.8rem; }
+      .footer-root { grid-template-columns: 1fr; }
+    }
+    .spacer { height: 1rem; }
+    .text-small { font-size: 0.8rem; color: #5f5851; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (exactly as index) -->
+  <nav class="nav-bar">
+    <div class="logo">
+      <i class="fas fa-seedling"></i> Granite<span>Root Gallery</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" style="color: var(--moss); border-bottom: 2px solid var(--moss);">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- ABOUT PAGE CONTENT : "The Root of the Gallery" -->
+  <div class="about-header">
+    <h1><i class="fas fa-pagelines"></i> About Granite Root</h1>
+    <div class="subhead"><i class="fas fa-quote-left" style="color: var(--root);"></i>  authority gardening since 2026 — from the soil up.</div>
+  </div>
+
+  <!-- main about grid: editorial story + side cards -->
+  <div class="about-grid">
+    <div class="about-main">
+      <h2>The story behind the gallery</h2>
+      <p><strong>Granite Root Gallery</strong> began as a quiet notebook of field observations, scribbled between rows of heirloom tomatoes and beneath the shade of ancient oaks. What started as a personal journal has grown into a handcrafted archive of gardening wisdom — rooted in science, nourished by tradition, and told with the care of a master gardener.</p>
+      <p>We believe that great gardening is not about quick fixes or glossy trends. It’s about understanding the <strong>hidden life of roots</strong>, the alchemy of compost, and the rhythm of the seasons. Every article, guide, and field note in this gallery is crafted with the same attention to detail that you would give to your own garden.</p>
+      <p>Our team of writers, horticulturists, and soil enthusiasts work together to bring you long-form narratives that dig deep — because the best gardens are built from the ground down.</p>
+      <div class="signature">
+        <i class="fas fa-feather-alt"></i>  E. Granite & the Root Collective
+      </div>
+    </div>
+
+    <div class="about-side">
+      <div class="about-card">
+        <h3><i class="fas fa-seedling"></i> Our roots</h3>
+        <ul>
+          <li><i class="fas fa-circle"></i> Founded in 2026</li>
+          <li><i class="fas fa-circle"></i> 40+ original articles</li>
+          <li><i class="fas fa-circle"></i> 12 expert contributors</li>
+          <li><i class="fas fa-circle"></i> 100% ad‑free, reader‑supported</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <h3><i class="fas fa-leaf"></i> Core values</h3>
+        <ul>
+          <li><i class="fas fa-check-circle" style="color: var(--moss);"></i> Depth over noise</li>
+          <li><i class="fas fa-check-circle" style="color: var(--moss);"></i> Evidence‑based, but never dry</li>
+          <li><i class="fas fa-check-circle" style="color: var(--moss);"></i> Respect for the soil food web</li>
+          <li><i class="fas fa-check-circle" style="color: var(--moss);"></i> Handcrafted storytelling</li>
+        </ul>
+      </div>
+      <div class="about-card" style="background: #e7e0d7;">
+        <h3><i class="fas fa-users"></i> The collective</h3>
+        <p style="font-size:0.95rem; color:#3d3833;">A network of gardeners, ecologists, and writers who meet in the field (and over strong coffee) to share what truly works.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- mission statement / blockquote (unique about section) -->
+  <div class="about-mission">
+    <blockquote>
+      <i class="fas fa-quote-right"></i> “To cultivate a deeper connection with the earth — one root, one story, one season at a time.”
+    </blockquote>
+    <div>
+      <p style="font-weight:500; margin-bottom:0.5rem;">— our editorial manifesto</p>
+      <p style="font-size:0.95rem;">We publish long‑form guides, comparative essays, and field notes that honor the complexity of gardening. No fluff, no shortcuts — just the quiet authority of hands‑on experience.</p>
+      <div style="margin-top:1.2rem; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+        <span><i class="fas fa-check" style="color: var(--moss);"></i> 40+ guides</span>
+        <span><i class="fas fa-check" style="color: var(--moss);"></i> 10+ infographics</span>
+        <span><i class="fas fa-check" style="color: var(--moss);"></i> 6 video field reports</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- small extra: a snapshot of the team (optional) – but we keep it minimal -->
+  <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; background: #faf8f5; padding: 1.5rem 2rem; border-radius: 40px 12px 40px 12px; margin: 2rem 0 3rem;">
+    <span style="font-family:'Lora';"><i class="fas fa-user-graduate"></i> Editor: E. Granite</span>
+    <span><i class="fas fa-leaf"></i> Horticulturist: M. Root</span>
+    <span><i class="fas fa-pencil-alt"></i> Lead writer: J. Silt</span>
+    <span><i class="fas fa-flask"></i> Soil advisor: Dr. Clay</span>
+  </div>
+
+  <!-- FOOTER (exact replica from index) -->
+  <footer class="footer-root">
+    <div>
+      <h5><i class="fas fa-seedling" style="color:#5f6b4b;"></i> Granite Root Gallery</h5>
+      <p style="color:#3f3a35; max-width:300px;">Authority gardening since 2026. Hand‑crafted narratives from the soil up.</p>
+    </div>
+    <div>
+      <h5>Explore</h5>
+      <a href="#">Blog</a>
+      <a href="#">Categories</a>
+      <a href="#">Archive</a>
+      <a href="#">Authors</a>
+    </div>
+    <div>
+      <h5>Resources</h5>
+      <a href="#">FAQ</a>
+      <a href="#">Sitemap</a>
+      <a href="#">Editorial Policy</a>
+      <a href="#">Disclaimer</a>
+    </div>
+    <div>
+      <h5>Legal</h5>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="copyright">
+      © 2026 Granite Root Gallery — all content is original and crafted with care.
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
